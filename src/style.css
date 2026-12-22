@@ -324,3 +324,31 @@ button:disabled {
     scroll-behavior: auto !important;
   }
 }
+
+.search-field {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+}
+
+@media (max-width: 479px) {
+  .shell {
+    padding: 24px 16px 56px;
+  }
+
+  .card,
+  .prompt-item {
+    padding: 20px 18px;
+  }
+
+  .btn-primary {
+    width: 100%;
+  }
+
+  .prompt-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
