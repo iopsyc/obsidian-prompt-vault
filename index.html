@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Obsidian Prompt Vault</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app" class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <h1 class="heading">Obsidian Prompt Vault</h1>
+          <p class="muted">A quiet personal library for creative prompts.</p>
+        </div>
+        <div id="session-bar" class="session-bar" hidden>
+          <span id="user-email" class="muted"></span>
+          <button id="sign-out-btn" type="button" class="btn-secondary">
+            Sign out
+          </button>
+        </div>
+      </header>
+
+      <main class="main">
+        <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+        <section id="auth-view" class="card" aria-labelledby="auth-heading">
+          <h2 id="auth-heading" class="heading">Sign in with a magic link</h2>
+          <p class="muted">
+            Enter your email to receive a one-time sign-in link. Your saved prompts
+            stay private to your account.
+          </p>
+          <form id="auth-form" class="stack" novalidate>
+            <label class="field">
+              <span class="label">Email address</span>
+              <input
+                id="email-input"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+                required
+              />
+            </label>
+            <div class="actions">
+              <button id="auth-submit-btn" type="submit" class="btn-primary">
+                Send magic link
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section id="vault-view" class="stack-lg" hidden>
+          <div class="card">
+            <div class="section-head">
+              <h2 id="form-heading" class="heading">New prompt</h2>
+              <button id="cancel-edit-btn" type="button" class="btn-secondary" hidden>
+                Cancel edit
+              </button>
+            </div>
+            <form id="prompt-form" class="stack" novalidate>
+              <input id="prompt-id" type="hidden" />
+              <div class="grid-two">
+                <label class="field">
+                  <span class="label">Title</span>
+                  <input
+                    id="prompt-title"
+                    name="title"
+                    type="text"
+                    placeholder="Soft nocturnal studio light"
+                    maxlength="120"
+                    required
+                  />
+                </label>
+                <label class="field">
+                  <span class="label">Category</span>
+                  <select id="prompt-category" name="category">
+                    <option value="Direction">Direction</option>
+                    <option value="Lighting">Lighting</option>
+                    <option value="Composition">Composition</option>
+                    <option value="Texture">Texture</option>
+                    <option value="Color">Color</option>
+                    <option value="Typography">Typography</option>
+                    <option value="Motion">Motion</option>
+                    <option value="Sound">Sound</option>
+                  </select>
+                </label>
+              </div>
+              <label class="field">
+                <span class="label">Prompt text</span>
+                <textarea
+                  id="prompt-text"
+                  name="prompt_text"
+                  rows="4"
+                  placeholder="Describe the scene, material, lighting, or creative direction..."
+                  required
+                ></textarea>
+              </label>
+              <label class="field">
+                <span class="label">Notes (optional)</span>
+                <input
+                  id="prompt-notes"
+                  name="notes"
+                  type="text"
+                  placeholder="Aspect ratio, lens, or pairing reminder"
+                  maxlength="240"
+                />
+              </label>
+              <div class="actions">
+                <button id="save-prompt-btn" type="submit" class="btn-primary">
+                  Save prompt
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="stack">
+            <div class="section-head">
+              <h2 class="heading">Saved prompts</h2>
+              <span id="prompt-count" class="muted">0 prompts</span>
+            </div>
+            <div id="empty-state" class="card empty-state" hidden>
+              <p class="muted">
+                No prompts saved yet. Create your first prompt above and it will
+                be waiting here whenever you sign back in.
+              </p>
+            </div>
+            <ul id="prompt-list" class="prompt-list" aria-live="polite"></ul>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
