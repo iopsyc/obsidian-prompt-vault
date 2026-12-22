@@ -23,11 +23,14 @@ const promptNotesInput = document.getElementById("prompt-notes");
 const savePromptBtn = document.getElementById("save-prompt-btn");
 
 const promptCountEl = document.getElementById("prompt-count");
+const searchInput = document.getElementById("search-input");
 const emptyStateEl = document.getElementById("empty-state");
+const emptyStateTextEl = document.getElementById("empty-state-text");
 const promptListEl = document.getElementById("prompt-list");
 
 let currentUser = null;
 let prompts = [];
+let searchQuery = "";
 
 function showStatus(message) {
   if (!message) {
@@ -63,13 +66,44 @@ function formatDate(isoString) {
   }
 }
 
+function getFilteredPrompts() {
+  if (!searchQuery) return prompts;
+  return prompts.filter((item) => {
+    const haystack = [
+      item.title || "",
+      item.category || "",
+      item.prompt_text || "",
+      item.notes || "",
+    ]
+      .join(" ")
+      .toLowerCase();
+    return haystack.includes(searchQuery);
+  });
+}
+
 function renderPrompts() {
   promptListEl.innerHTML = "";
   const total = prompts.length;
-  promptCountEl.textContent = total === 1 ? "1 prompt" : `${total} prompts`;
-  emptyStateEl.hidden = total > 0;
+  const visible = getFilteredPrompts();
 
-  for (const item of prompts) {
+  if (searchQuery && total > 0) {
+    promptCountEl.textContent = `Showing ${visible.length} of ${total}`;
+  } else {
+    promptCountEl.textContent = total === 1 ? "1 prompt" : `${total} prompts`;
+  }
+
+  if (total === 0) {
+    emptyStateTextEl.textContent =
+      "No prompts saved yet. Create your first prompt above and it will be waiting here whenever you sign back in.";
+    emptyStateEl.hidden = false;
+  } else if (visible.length === 0) {
+    emptyStateTextEl.textContent = `No saved prompts match "${searchInput.value.trim()}".`;
+    emptyStateEl.hidden = false;
+  } else {
+    emptyStateEl.hidden = true;
+  }
+
+  for (const item of visible) {
     const li = document.createElement("li");
     li.className = "prompt-item";
 
@@ -186,6 +220,8 @@ function setSignedInUI(user) {
     loadPrompts();
   } else {
     prompts = [];
+    searchQuery = "";
+    if (searchInput) searchInput.value = "";
     renderPrompts();
     resetForm();
     authView.hidden = false;
@@ -193,6 +229,13 @@ function setSignedInUI(user) {
     sessionBar.hidden = true;
     userEmailEl.textContent = "";
   }
+}
+
+if (searchInput) {
+  searchInput.addEventListener("input", () => {
+    searchQuery = searchInput.value.trim().toLowerCase();
+    renderPrompts();
+  });
 }
 
 authForm.addEventListener("submit", async (event) => {

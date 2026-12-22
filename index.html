@@ -124,8 +124,17 @@
               <h2 class="heading">Saved prompts</h2>
               <span id="prompt-count" class="muted">0 prompts</span>
             </div>
+            <label class="field search-field">
+              <span class="label">Search prompts</span>
+              <input
+                id="search-input"
+                type="search"
+                placeholder="Filter by title, category, or prompt text..."
+                autocomplete="off"
+              />
+            </label>
             <div id="empty-state" class="card empty-state" hidden>
-              <p class="muted">
+              <p id="empty-state-text" class="muted">
                 No prompts saved yet. Create your first prompt above and it will
                 be waiting here whenever you sign back in.
               </p>
